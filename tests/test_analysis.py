@@ -1832,6 +1832,19 @@ class TestPhase3QualityGatesAndIntegration:
         assert report["retake_required"] is True, "Blurred image must require retake"
         assert report["blur"] < 35.0, f"Blur score too high: {report['blur']}"
 
+    def test_quality_gate_allows_mild_blur_without_retake(self):
+        from app.image_processing import QualityGateChecker
+        import cv2
+        checker = QualityGateChecker()
+        sharp = np.full((400, 400, 3), 100, dtype=np.uint8)
+        cv2.putText(sharp, "LUMINE MEDICAL", (50, 200), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (255, 255, 255), 2)
+        mildly_blurred = cv2.GaussianBlur(sharp, (0, 0), 2.0)
+
+        report = checker.evaluate_image(mildly_blurred)
+
+        assert report["retake_required"] is False
+        assert any("slight blur" in warning for warning in report["warnings"])
+
     def test_quality_gate_underexposed_image(self):
         from app.image_processing import QualityGateChecker
         checker = QualityGateChecker()

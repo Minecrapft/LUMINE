@@ -26,8 +26,8 @@ class QualityGateChecker:
     def __init__(self, config: Optional[Dict[str, Any]] = None):
         self.config = config or {}
         # Thresholds
-        self.min_blur_retake = float(self.config.get('min_blur_retake', 35.0))
-        self.min_blur_warning = float(self.config.get('min_blur_warning', 80.0))
+        self.min_blur_retake = float(self.config.get('min_blur_retake', 3.0))
+        self.min_blur_warning = float(self.config.get('min_blur_warning', 8.0))
 
         self.min_brightness_retake = float(self.config.get('min_brightness_retake', 35.0))
         self.max_brightness_retake = float(self.config.get('max_brightness_retake', 230.0))
