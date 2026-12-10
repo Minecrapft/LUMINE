@@ -667,9 +667,9 @@ def set_camera_focus():
     try:
         focus_value = float(data.get('value'))
     except (TypeError, ValueError):
-        return jsonify({'success': False, 'error': 'Focus must be a number from 0 to 255'}), 400
-    if not math.isfinite(focus_value) or not 0 <= focus_value <= 255:
-        return jsonify({'success': False, 'error': 'Focus must be a number from 0 to 255'}), 400
+        return jsonify({'success': False, 'error': 'Focus must be a number from 0 to 1000'}), 400
+    if not math.isfinite(focus_value) or not 0 <= focus_value <= 1000:
+        return jsonify({'success': False, 'error': 'Focus must be a number from 0 to 1000'}), 400
 
     try:
         result = camera.set_manual_focus(focus_value)

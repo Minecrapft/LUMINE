@@ -202,8 +202,8 @@ class CameraManager:
         """Disable autofocus and request a manual focus value from the camera."""
         if not self.is_initialized or self.camera is None:
             raise RuntimeError("Camera is not available")
-        if not 0 <= value <= 255:
-            raise ValueError("Focus must be between 0 and 255")
+        if not 0 <= value <= 1000:
+            raise ValueError("Focus must be between 0 and 1000")
 
         if self._backend == "picamera2":
             logger.warning("Manual focus controls are not implemented for Picamera2")

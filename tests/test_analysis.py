@@ -340,6 +340,8 @@ class TestPhase0Smoke:
         assert b'id="lightBrightness"' in camera_4k.data
         assert b"Strip light" in camera_4k.data
         assert b'id="focusSlider"' in camera_4k.data
+        assert b'max="1000"' in camera_4k.data
+        assert b'value="255"' in camera_4k.data
         assert b"Focus" in camera_4k.data
         assert b"Image Capture" not in camera_4k.data
         assert b"quality-checks" not in camera_4k.data
@@ -665,7 +667,7 @@ class TestPhase0Smoke:
         app.register_blueprint(main_bp)
         client = app.test_client()
 
-        invalid = client.post("/api/camera/focus", json={"value": 300})
+        invalid = client.post("/api/camera/focus", json={"value": 1001})
         assert invalid.status_code == 400
 
         unsupported = client.post("/api/camera/focus", json={"value": 150})
