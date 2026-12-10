@@ -1,0 +1,18 @@
+[Unit]
+Description=LUMINE Health Screening Platform
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__LUMINE_USER__
+WorkingDirectory=__LUMINE_DIR__
+ExecStart=/bin/bash __LUMINE_DIR__/run.sh
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+Environment=LUMINE_MODE=production
+Environment=DEMO_MODE=false
+
+[Install]
+WantedBy=multi-user.target

@@ -100,6 +100,26 @@ Open http://localhost:5000
 
 On Raspberry Pi OS with Chromium installed, run `bash run.sh` from a terminal to start LUMINE and open it in fullscreen kiosk mode. If Chromium or a desktop session is unavailable, the server starts without opening a browser; visit `http://localhost:5000` manually.
 
+### Raspberry Pi Autostart
+
+To start LUMINE automatically after boot:
+
+```bash
+chmod +x scripts/install-autostart.sh scripts/start-lumine-kiosk.sh
+bash scripts/install-autostart.sh
+sudo reboot
+```
+
+The installer enables a systemd service that starts the Flask server and also creates a desktop autostart entry for Chromium kiosk mode. After reboot, LUMINE should open at `http://localhost:5000/`.
+
+Useful commands:
+
+```bash
+sudo systemctl status lumine
+sudo systemctl restart lumine
+sudo journalctl -u lumine -f
+```
+
 ### Environment Variables
 
 | Variable       | Default          | Purpose                                          |
